@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfólio de projetos em análise de dados, People Analytics e engenharia de dados."
+    />
+    <meta name="theme-color" content="#071b24" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071b24'/%3E%3Cpath d='M17 42V22h10c7 0 11 3.8 11 10s-4 10-11 10H17Zm7-6h3c2.8 0 4.5-1.3 4.5-4S29.8 28 27 28h-3v8Zm19 6V22h7v20h-7Z' fill='%2353e0c1'/%3E%3C/svg%3E"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Portfólio de Dados | Aloisio Santos" />
+    <meta
+      property="og:description"
+      content="Projetos que conectam dados, contexto de negócio e decisões melhores."
+    />
+    <title>Portfólio de Dados | Aloisio Santos</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <div class="page-noise" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <header class="site-header" id="topo">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="Ir para o início">
+          <span class="brand-mark" data-config="iniciais">AS</span>
+          <span class="brand-copy">
+            <strong data-config="nome">Aloisio Santos</strong>
+            <small>dados &amp; estratégia</small>
+          </span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          aria-label="Abrir menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
+          <a href="#sobre">Sobre</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#competencias">Competências</a>
+          <a class="nav-cta" href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero section" id="inicio" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              Portfólio de dados
+            </p>
+
+            <h1 id="hero-title">
+              Dados que deixam de ser ruído e viram
+              <span class="text-accent">direção.</span>
+            </h1>
+
+            <p class="hero-description">
+              Projetos que conectam análise, contexto de negócio e engenharia
+              para transformar perguntas complexas em decisões claras.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#projetos">
+                Explorar projetos
+                <span aria-hidden="true">↘</span>
+              </a>
+              <a class="button button-secondary" data-link="github" href="#contato">
+                GitHub
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="hero-meta" aria-label="Resumo do portfólio">
+              <div>
+                <strong>03</strong>
+                <span>projetos em destaque</span>
+              </div>
+              <div>
+                <strong>360°</strong>
+                <span>visão de negócio</span>
+              </div>
+              <div>
+                <strong>01</strong>
+                <span>objetivo: gerar valor</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal" aria-label="Painel ilustrativo de análise de dados">
+            <div class="orbit orbit-one" aria-hidden="true"></div>
+            <div class="orbit orbit-two" aria-hidden="true"></div>
+
+            <div class="dashboard-shell">
+              <div class="dashboard-topbar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span>portfolio.overview</span>
+                <span class="live-pill">LIVE</span>
+              </div>
+
+              <div class="dashboard-body">
+                <div class="dashboard-heading">
+                  <div>
+                    <small>VISÃO GERAL</small>
+                    <strong>Projetos em foco</strong>
+                  </div>
+                  <span class="dashboard-period">2026</span>
+                </div>
+
+                <div class="metric-row">
+                  <article>
+                    <span>Projetos</span>
+                    <strong>03</strong>
+                    <small>selecionados</small>
+                  </article>
+                  <article>
+                    <span>Áreas</span>
+                    <strong>03</strong>
+                    <small>conectadas</small>
+                  </article>
+                </div>
+
+                <div class="chart-card" aria-hidden="true">
+                  <div class="chart-labels">
+                    <span>Dados → decisão</span>
+                    <span>+ valor</span>
+                  </div>
+                  <svg viewBox="0 0 420 150" role="presentation">
+                    <defs>
+                      <linearGradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+                        <stop offset="0%" stop-color="#53e0c1" stop-opacity=".42" />
+                        <stop offset="100%" stop-color="#53e0c1" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      class="chart-area"
+                      d="M0 128 C42 112 54 116 86 94 C122 69 145 83 181 62 C222 38 245 73 282 48 C324 20 359 42 420 12 L420 150 L0 150 Z"
+                    />
+                    <path
+                      class="chart-line"
+                      d="M0 128 C42 112 54 116 86 94 C122 69 145 83 181 62 C222 38 245 73 282 48 C324 20 359 42 420 12"
+                    />
+                    <circle cx="420" cy="12" r="5" />
+                  </svg>
+                </div>
+
+                <div class="dashboard-list">
+                  <span><i class="dot pricing-dot"></i> Precificação</span>
+                  <span><i class="dot people-dot"></i> People Analytics</span>
+                  <span><i class="dot engineering-dot"></i> Engenharia</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-note note-one" aria-hidden="true">
+              <span>QUALIDADE</span>
+              <strong>Dados confiáveis</strong>
+            </div>
+            <div class="floating-note note-two" aria-hidden="true">
+              <span>IMPACTO</span>
+              <strong>Decisão acionável</strong>
+            </div>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#sobre" aria-label="Continuar para a seção Sobre">
+          <span>Role para descobrir</span>
+          <i aria-hidden="true"></i>
+        </a>
+      </section>
+
+      <section class="about section" id="sobre" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <div class="section-intro reveal">
+            <p class="section-kicker">01 / Sobre</p>
+            <h2 id="about-title">Entre a pergunta certa e a resposta que move o negócio.</h2>
+          </div>
+
+          <div class="about-content reveal">
+            <p class="about-lead">
+              Meu trabalho começa pelo contexto. Entendo o problema, organizo os dados e
+              construo uma solução que seja útil, compreensível e sustentável.
+            </p>
+            <p>
+              Este portfólio reúne estudos de ponta a ponta: da exploração e modelagem à
+              visualização, automação e comunicação dos dados. Cada projeto foi pensado
+              para aproximar tecnologia e decisão.
+            </p>
+
+            <div class="principles">
+              <article>
+                <span>01</span>
+                <h3>Contexto primeiro</h3>
+                <p>Métrica boa é a que responde a uma pergunta real.</p>
+              </article>
+              <article>
+                <span>02</span>
+                <h3>Clareza sempre</h3>
+                <p>Uma análise precisa ser entendida para gerar ação.</p>
+              </article>
+              <article>
+                <span>03</span>
+                <h3>Estrutura sólida</h3>
+                <p>Qualidade e documentação sustentam bons resultados.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects section" id="projetos" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="projects-heading reveal">
+            <div class="section-intro">
+              <p class="section-kicker">02 / Projetos</p>
+              <h2 id="projects-title">Três desafios. Três lentes sobre dados.</h2>
+            </div>
+            <p>
+              Análises construídas para investigar, explicar e tornar decisões mais seguras.
+            </p>
+          </div>
+
+          <div class="project-list">
+            <article class="project-card project-card-pricing reveal">
+              <div class="project-number">01</div>
+              <div class="project-copy">
+                <p class="project-type">Estratégia comercial · Analytics</p>
+                <h3>Precificação</h3>
+                <p>
+                  Uma visão analítica para apoiar decisões de preço, combinando margem,
+                  posicionamento, comportamento de demanda e cenários de negócio.
+                </p>
+                <ul class="tag-list" aria-label="Tecnologias do projeto de Precificação">
+                  <li>Python</li>
+                  <li>Pandas</li>
+                  <li>Streamlit</li>
+                  <li>AI</li>
+                </ul>
+                <a class="project-link" data-project-link="precificacao" href="#contato">
+                  Ver projeto <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <a
+                class="project-preview project-screenshot"
+                href="assets/precificacao.png"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="assets/precificacao.png"
+                  alt="Painel de Precificação em modo demonstração, com indicadores de vendas, receita por produto e próximas entregas."
+                  width="1866"
+                  height="930"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="project-screenshot-label">
+                  Ampliar captura <span aria-hidden="true">↗</span>
+                </span>
+              </a>
+            </article>
+
+            <article class="project-card project-card-people reveal">
+              <div class="project-number">02</div>
+              <div class="project-copy">
+                <p class="project-type">Pessoas · Business Intelligence</p>
+                <h3>People Analytics 360</h3>
+                <p>
+                  Um panorama integrado da jornada das pessoas, reunindo indicadores de
+                  composição, movimentação, desenvolvimento e retenção para apoiar RH e liderança.
+                </p>
+                <ul class="tag-list" aria-label="Tecnologias do projeto People Analytics 360">
+                  <li>Python</li>
+                  <li>Streamlit</li>
+                  <li>AI</li>
+                  <li>Storytelling</li>
+                </ul>
+                <a class="project-link" data-project-link="peopleAnalytics" href="#contato">
+                  Ver projeto <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <a
+                class="project-preview project-screenshot"
+                href="assets/people-analytics-360.png"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="assets/people-analytics-360.png"
+                  alt="Painel de rotatividade do People Analytics 360, com indicadores e gráficos de admissões e desligamentos."
+                  width="1845"
+                  height="974"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="project-screenshot-label">
+                  Ampliar captura <span aria-hidden="true">↗</span>
+                </span>
+              </a>
+            </article>
+
+            <article class="project-card project-card-engineering reveal">
+              <div class="project-number">03</div>
+              <div class="project-copy">
+                <p class="project-type">Dados · Automação</p>
+                <h3>Engenharia</h3>
+                <p>
+                  Um fluxo organizado para coletar, transformar, validar e disponibilizar dados,
+                  com foco em rastreabilidade, consistência e reaproveitamento.
+                </p>
+                <ul class="tag-list" aria-label="Tecnologias do projeto de Engenharia">
+                  <li>Python</li>
+                  <li>Streamlit</li>
+                  <li>AI</li>
+                  <li>SQL</li>
+                  <li>ETL</li>
+                  <li>Data Quality</li>
+                </ul>
+                <a class="project-link" data-project-link="engenharia" href="#contato">
+                  Ver projeto <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <div class="project-preview engineering-preview" aria-hidden="true">
+                <div class="preview-toolbar">
+                  <span>pipeline.status</span>
+                  <i></i>
+                </div>
+                <div class="pipeline">
+                  <div class="pipeline-step">
+                    <span>01</span><strong>Origem</strong><small>dados brutos</small>
+                  </div>
+                  <i class="pipeline-line"></i>
+                  <div class="pipeline-step">
+                    <span>02</span><strong>Transformação</strong><small>regras + limpeza</small>
+                  </div>
+                  <i class="pipeline-line"></i>
+                  <div class="pipeline-step">
+                    <span>03</span><strong>Analytics</strong><small>dados prontos</small>
+                  </div>
+                </div>
+                <div class="pipeline-status">
+                  <span><i></i> Validações concluídas</span>
+                  <strong>100%</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="skills section" id="competencias" aria-labelledby="skills-title">
+        <div class="container skills-grid">
+          <div class="section-intro reveal">
+            <p class="section-kicker">03 / Competências</p>
+            <h2 id="skills-title">Da fonte ao insight, com método.</h2>
+            <p>
+              Um repertório que combina raciocínio analítico, construção técnica e comunicação.
+            </p>
+          </div>
+
+          <div class="skills-board reveal">
+            <article>
+              <span class="skill-icon">01</span>
+              <div>
+                <h3>Análise &amp; negócio</h3>
+                <p>Exploração de dados, definição de indicadores, estatística e storytelling.</p>
+              </div>
+            </article>
+            <article>
+              <span class="skill-icon">02</span>
+              <div>
+                <h3>BI &amp; visualização</h3>
+                <p>Power BI, DAX, modelagem dimensional e dashboards orientados à decisão.</p>
+              </div>
+            </article>
+            <article>
+              <span class="skill-icon">03</span>
+              <div>
+                <h3>Dados &amp; automação</h3>
+                <p>Python, SQL, ETL, qualidade de dados, versionamento e documentação.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section" id="contato" aria-labelledby="contact-title">
+        <div class="container contact-card reveal">
+          <div class="contact-orbit" aria-hidden="true"></div>
+          <p class="section-kicker">04 / Contato</p>
+          <h2 id="contact-title">Vamos transformar uma boa pergunta em um ótimo projeto?</h2>
+          <p>
+            Conheça meu trabalho, explore os repositórios ou entre em contato para conversarmos.
+          </p>
+
+          <div class="contact-actions">
+            <a class="button button-light" data-link="email" href="#contato">
+              Enviar e-mail <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-outline-light" data-link="linkedin" href="#contato">
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="contact-details">
+            <span data-config="emailDisplay">seuemail@exemplo.com</span>
+            <span data-config="localizacao">Brasil</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong data-config="nome">Aloisio Santos</strong>
+          <span>© <span id="current-year">2026</span></span>
+        </div>
+        <p>Construído com HTML, CSS e JavaScript · Hospedável gratuitamente no GitHub Pages.</p>
+        <a href="#inicio">Voltar ao topo ↑</a>
+      </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
