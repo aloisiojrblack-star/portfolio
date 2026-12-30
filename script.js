@@ -51,7 +51,17 @@
 
     document.querySelectorAll("[data-project-link]").forEach((element) => {
       const project = element.dataset.projectLink;
-      configureLink(element, config.projetos?.[project], "project");
+      const value = config.projetos?.[project];
+      const status = element.parentElement.querySelector("[data-project-status]");
+
+      if (status) {
+        const hasLink = isValidValue(value);
+        status.hidden = hasLink;
+        element.hidden = !hasLink;
+        if (!hasLink) return;
+      }
+
+      configureLink(element, value, "project");
     });
   };
 

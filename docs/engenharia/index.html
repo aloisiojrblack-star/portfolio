@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17324D">
+  <meta name="description" content="Portfólio em Python e Streamlit para gestão de operações, obras, contratos e equipes de engenharia com dados fictícios.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Engenharia e Gestão Estratégica">
+  <meta property="og:description" content="Conheça os painéis de engenharia, o roteiro de demonstração e as simulações de gestão.">
+  <meta property="og:image" content="https://aloisiojrblack-star.github.io/Engenharia_Streamlit/banner-engenharia.jpg">
+  <meta property="og:image:alt" content="Capacete, plantas e indicadores de engenharia com uma instalação industrial ao fundo">
+  <title>Engenharia e Gestão Estratégica | Portfólio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff;
+      --background: #f7fafc;
+      --surface: #e8f1f5;
+      --table-header: #e0ebf0;
+      --text: #17324d;
+      --muted: #415971;
+      --primary: #0f766e;
+      --border: #c7d5de;
+      --focus: #2563eb;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--text); background: var(--background); line-height: 1.65; }
+    .shell { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
+
+    .skip-link {
+      position: absolute;
+      z-index: 1;
+      inset-block-start: .5rem;
+      inset-inline-start: .5rem;
+      transform: translateY(-200%);
+      padding: .6rem 1rem;
+      background: var(--paper);
+      border-radius: .45rem;
+    }
+    .skip-link:focus { transform: none; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+    .hero {
+      padding: clamp(2.25rem, 6vw, 4.25rem) 0 clamp(1.75rem, 5vw, 3rem);
+      color: var(--paper);
+      background: linear-gradient(120deg, #12283e, #17324d 65%, #1b4855);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.35rem, 6vw, 4.1rem);
+      font-weight: 750;
+      line-height: 1.07;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+    .lead { max-width: 42rem; margin-block: 1rem 1.3rem; color: #e0ebf0; font-size: clamp(1rem, 2.7vw, 1.18rem); }
+
+    .facts, .actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .facts { margin: 0 0 1.4rem; padding: 0; list-style: none; }
+    .facts li { margin: 0; padding: .18rem .7rem; border: 1px solid #7894a8; border-radius: 999px; font-size: .9rem; }
+    .actions a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: .55rem 1rem;
+      border: 1px solid #9db6c6;
+      border-radius: .55rem;
+      color: var(--paper);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .actions .primary { background: var(--primary); border-color: #59b2a5; }
+    .actions a:hover { text-decoration: underline; }
+    .hero :focus-visible { outline-color: #a3ede2; }
+    .hero-image { margin: 1.65rem 0 0; }
+    .hero-image img { display: block; width: 100%; height: auto; border: 1px solid #7894a8; border-radius: .8rem; }
+
+    main.shell { padding: clamp(1rem, 4vw, 3rem); background: var(--paper); }
+    h2, h3 { line-height: 1.25; scroll-margin-top: 1rem; }
+    h2 { margin: 2.5rem 0 .85rem; padding-bottom: .45rem; border-bottom: 1px solid var(--border); font-size: clamp(1.35rem, 3.7vw, 1.7rem); }
+    h3 { margin: 1.55rem 0 .6rem; font-size: 1.15rem; }
+    a { color: var(--primary); text-underline-offset: .18em; }
+    p, ul, ol { margin-block: .75rem 1rem; }
+    li + li { margin-top: .25rem; }
+    blockquote {
+      margin: 1rem 0;
+      padding: .55rem 1rem;
+      border-inline-start: 4px solid var(--primary);
+      background: #eef8f5;
+    }
+    blockquote p { margin-block: .3rem; }
+
+    .contents, .architecture {
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      background: var(--surface);
+    }
+    .contents { margin-top: 1.6rem; }
+    .contents h2 { margin-top: 0; }
+    .contents ol { columns: 2; column-gap: 2.4rem; margin-bottom: 0; padding-inline-start: 1.55rem; }
+    .contents li { break-inside: avoid; }
+    .contents a { display: inline-block; padding-block: .15rem; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .7rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .flow li {
+      margin: 0;
+      padding: .75rem .8rem;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: .5rem;
+      background: var(--paper);
+    }
+    .flow span { display: block; margin-top: .25rem; color: var(--muted); font-size: .9rem; }
+    .architecture-notes { margin-bottom: 0; padding-inline-start: 1.15rem; color: var(--muted); }
+
+    pre { overflow: auto; padding: 1rem; border-radius: .55rem; background: var(--surface); }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
+    pre code { overflow-wrap: normal; }
+    .table-scroll { overflow-x: auto; margin-block: 1rem; border: 1px solid var(--border); border-radius: .6rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { padding: .65rem .85rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    th { background: var(--table-header); }
+    td { border-top: 1px solid var(--border); }
+    footer { padding: 1.15rem 0 2rem; }
+
+    @media (max-width: 44rem) {
+      .contents ol { columns: 1; }
+      .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      th, td { padding: .55rem; }
+      .table-wide table { min-width: 31rem; }
+    }
+    @media (max-width: 26rem) {
+      .shell { width: calc(100% - 1rem); }
+      .flow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="hero">
+    <div class="shell">
+      <a href="../../index.html#projetos">← Voltar ao portfólio</a>
+      <h1>Engenharia e Gestão Estratégica</h1>
+      <p class="lead">Dashboard de operações, contratos, equipes e finanças para empresas de serviços de engenharia.</p>
+      <ul class="facts" aria-label="Tecnologias do projeto">
+        <li>Python 3.11 e 3.12</li>
+        <li>Streamlit 1.66.1</li>
+      </ul>
+      <div class="actions">
+        <a class="primary" href="#roteiro-de-demonstracao">Roteiro de demonstração</a>
+        <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit">Ver repositório no GitHub</a>
+      </div>
+      <figure class="hero-image">
+        <img src="banner-engenharia.jpg" width="799" height="265" alt="Capacete, plantas e indicadores de engenharia com uma instalação industrial ao fundo">
+      </figure>
+    </div>
+  </header>
+  <!-- Conteúdo adaptado do README.md. -->
+  <main id="conteudo" class="shell" tabindex="-1">
+<blockquote>
+<p><strong>Projeto de portfólio</strong> · A demonstração utiliza exclusivamente dados fictícios. As consultas, simulações e exportações do repositório partem dessa base.</p>
+</blockquote>
+<nav class="contents" aria-labelledby="indice">
+  <h2 id="indice">Índice</h2>
+<ol>
+<li><a href="#visao-geral">Visão geral</a></li>
+<li><a href="#o-problema-de-negocio">O problema de negócio</a></li>
+<li><a href="#a-solucao">A solução</a></li>
+<li><a href="#antes-e-depois">Antes e depois</a></li>
+<li><a href="#principais-resultados">Principais resultados</a></li>
+<li><a href="#evolucao-do-projeto">Evolução do projeto</a></li>
+<li><a href="#funcionalidades-e-paineis">Funcionalidades e painéis</a></li>
+<li><a href="#roteiro-de-demonstracao">Roteiro de demonstração</a></li>
+<li><a href="#escala-de-trabalho-5x2">Escala de Trabalho 5x2</a></li>
+<li><a href="#reforma-tributaria-2027">Reforma tributária 2027</a></li>
+<li><a href="#seguranca-privacidade-e-exportacoes">Segurança, privacidade e exportações</a></li>
+<li><a href="#arquitetura-da-solucao">Arquitetura da solução</a></li>
+<li><a href="#stack-tecnologica">Stack tecnológica</a></li>
+<li><a href="#estrutura-do-repositorio">Estrutura do repositório</a></li>
+<li><a href="#dados-de-demonstracao">Dados de demonstração</a></li>
+<li><a href="#como-executar-no-windows">Como executar no Windows</a></li>
+<li><a href="#testes-e-qualidade">Testes e qualidade</a></li>
+<li><a href="#publicacao-no-github-e-no-streamlit">Publicação no GitHub e no Streamlit</a></li>
+<li><a href="#limitacoes-e-proximos-passos">Limitações e próximos passos</a></li>
+<li><a href="#documentacao-complementar">Documentação complementar</a></li>
+<li><a href="#autoria-e-contribuicoes">Autoria e contribuições</a></li>
+</ol>
+</nav>
+<h2 id="visao-geral">Visão geral</h2>
+<p>O <strong>Engenharia e Gestão Estratégica</strong> é um aplicativo de análise em <strong>Python e Streamlit</strong>, criado por Aloisio Junior para seu portfólio profissional. A versão <strong>1.0.0</strong> reúne 24 meses de dados sintéticos de manutenção industrial, instalações, obras, operações de campo, comércio técnico e suporte de TI.</p>
+<p>A diretoria acompanha receita, margem e carteira. As equipes operacionais consultam ordens, capacidade e cobertura de turnos. As simulações de jornada e tributação permitem estudar o efeito de diferentes premissas sobre a operação.</p>
+<h2 id="o-problema-de-negocio">O problema de negócio</h2>
+<p>Ordens de serviço, apontamentos, medições de obra, contratos e movimentações financeiras costumam ser registrados em momentos diferentes. Quando os recortes divergem, sobram planilhas para reconciliar antes de decidir quais serviços priorizar, onde falta capacidade e quais contratos perderam rentabilidade.</p>
+<blockquote>
+<p>Como reunir essas informações em uma visão de gestão que permita conferir os indicadores até o registro que deu origem ao cálculo?</p>
+</blockquote>
+<h2 id="a-solucao">A solução</h2>
+<p>Uma planilha sintética reúne as fontes da operação. O Python valida tipos e chaves e calcula os indicadores em módulos de domínio. O Streamlit apresenta gráficos, registros e downloads em guias temáticas, com navegação lateral em computador e menu recolhível em tablet e celular.</p>
+<p>Os painéis usam <strong>Ano</strong> e <strong>Mês</strong>. <strong>Todos os meses</strong> abrange janeiro a dezembro do ano selecionado. Nas visões de posição, como estoque e frota, o filtro usa o fechamento do mês ou de dezembro.</p>
+<h2 id="antes-e-depois">Antes e depois</h2>
+<div class="table-scroll table-wide" tabindex="0" role="region" aria-labelledby="antes-e-depois">
+<table>
+<thead>
+<tr>
+<th scope="col">Processo</th>
+<th scope="col">Antes da consolidação</th>
+<th scope="col">Com o painel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fechamento</td>
+<td>Receita, custos e carteira conferidos em arquivos separados</td>
+<td>Indicadores e registros consultados pelo mesmo recorte</td>
+</tr>
+<tr>
+<td>Ordens de serviço</td>
+<td>Atrasos e bloqueios apurados manualmente</td>
+<td>Fila organizada por situação, prazo, equipe e equipamento</td>
+</tr>
+<tr>
+<td>Margem por contrato</td>
+<td>Comparações refeitas a cada fechamento</td>
+<td>Comparativo mensal de 2027 e 2028 com variação por indicador</td>
+</tr>
+<tr>
+<td>Escalas</td>
+<td>Ajustes distribuídos entre versões da planilha</td>
+<td>Prévia antes de salvar e consulta da escala revisada por equipe</td>
+</tr>
+<tr>
+<td>Comunicação com gestores</td>
+<td>Gráficos montados para cada reunião</td>
+<td>Apresentação mensal com tendência, prioridades e exportação</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="principais-resultados">Principais resultados</h2>
+<ul>
+<li><strong>960 ordens de serviço</strong> na base auditada. O painel geral inclui serviços sem ativo cadastrado.</li>
+<li><strong>Dois canteiros</strong> com cobertura semanal de segunda a domingo, incluindo exemplos de férias, plantões e remanejamentos.</li>
+</ul>
+<h2 id="evolucao-do-projeto">Evolução do projeto</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="evolucao-do-projeto">
+<table>
+<thead>
+<tr>
+<th scope="col">Incremento</th>
+<th scope="col">Entrega</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fundação</td>
+<td>Ambiente virtual, iniciadores do Windows, planilha auditada e notebook reproduzível</td>
+</tr>
+<tr>
+<td>Operações e obras</td>
+<td>Diretoria, manutenção industrial, instalações, pintura, campo, qualidade e limpeza</td>
+</tr>
+<tr>
+<td>Gestão comercial e financeira</td>
+<td>Propostas, estoque, locação, suporte de TI, custos, rentabilidade e comparação entre anos</td>
+</tr>
+<tr>
+<td>Governança</td>
+<td>Validação de remessas, atualização incremental, alertas e guias por perfil</td>
+</tr>
+<tr>
+<td>Experiência de uso</td>
+<td>Navegação lateral, filtros mensais, layout responsivo, escala revisável e apresentação da diretoria</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>O histórico registra as mudanças entregues e os incrementos em preparação. <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/ETAPAS_DESENVOLVIMENTO.md">Etapas de desenvolvimento</a></p>
+<h2 id="funcionalidades-e-paineis">Funcionalidades e painéis</h2>
+<div class="table-scroll table-wide" tabindex="0" role="region" aria-labelledby="funcionalidades-e-paineis">
+<table>
+<thead>
+<tr>
+<th scope="col">Etapas</th>
+<th scope="col">Guia</th>
+<th scope="col">O que acompanha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P001–P010</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/PARTE_1_DIRETORIA_CONTRATOS.md">Diretoria e Contratos</a></td>
+<td>Receita, margem, carteira, metas e decisões</td>
+</tr>
+<tr>
+<td>P011–P020</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/PARTE_2_MANUTENCAO_INDUSTRIAL.md">OS e Manutenção Industrial</a></td>
+<td>Backlog, preventiva, falhas, MTBF, MTTR e custo por equipamento</td>
+</tr>
+<tr>
+<td>P021–P030</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/PARTE_3_INSTALACOES_COMISSIONAMENTO.md">Instalações e Comissionamento</a></td>
+<td>Prontidão, montagem, inspeções, testes e aceite</td>
+</tr>
+<tr>
+<td>P031–P040</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/PARTE_4_OBRAS_PINTURA_ENGENHARIA.md">Obras, Pintura e Engenharia</a></td>
+<td>Cronograma, Curva S, medições, aditivos e custo final</td>
+</tr>
+<tr>
+<td>P041–P050</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/PARTE_5_CAMPO_QUALIDADE_LIMPEZA.md">Campo, Qualidade e Limpeza</a></td>
+<td>Agenda, especialidades, segurança, retrabalho e aceite</td>
+</tr>
+<tr>
+<td>P051–P060</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/PARTE_6_COMERCIAL_REPRESENTACAO.md">Comercial e Intermediação</a></td>
+<td>Propostas, orçamento, representação, comissões e previsão</td>
+</tr>
+<tr>
+<td>P061–P070</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/PARTE_7_COMPRAS_ESTOQUE_VAREJO.md">Compras, Estoque e Varejo</a></td>
+<td>Ruptura, curva ABC, ferramentas, fornecedores e inventário</td>
+</tr>
+<tr>
+<td>P071–P080</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/PARTE_8_LOCACAO_SUPORTE_TI.md">Locação e Suporte de TI</a></td>
+<td>Reservas, disponibilidade, vistorias, chamados, SLA e franquia</td>
+</tr>
+<tr>
+<td>P081–P090</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/PARTE_9_FINANCAS_RENTABILIDADE.md">Finanças e Rentabilidade</a></td>
+<td>Margem contratual, recebíveis, caixa, cenários e desvios</td>
+</tr>
+<tr>
+<td>P091–P100</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/PARTE_10_DADOS_AUTOMACOES.md">Dados e Automações</a> · Admin</td>
+<td>Modelo, remessas, atualização incremental, alertas e reconciliação</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="roteiro-de-demonstracao">Roteiro de demonstração</h2>
+<ol>
+<li>Abra <strong>Diretoria e Contratos → P001</strong>. Selecione um ano e um mês e alterne entre <strong>Gráfico</strong> e <strong>Registros</strong> para conferir receita, margem e atrasos.</li>
+<li>Vá a <strong>Ordens de Serviço Gerais</strong> para consultar a fila. Em <strong>Capacidade das Equipes</strong>, compare as horas disponíveis, trabalhadas e faturáveis.</li>
+<li>Abra <strong>Finanças e Rentabilidade → P081 → 2027 × 2028</strong>. Use <strong>Variações</strong> para comparar o mesmo mês dos dois anos e <strong>Registros</strong> para conferir os valores.</li>
+<li>Em <strong>Escala 5x2 → Consultar Escala</strong>, escolha uma equipe e abra <strong>Calendário individual</strong>. Deslize pela grade e baixe a consulta em PDF ou Excel.</li>
+<li>Em <strong>Reforma tributária 2027 → Simular documento</strong>, escolha <strong>Todos os meses</strong> para acompanhar, mês a mês, a transição adotada no cenário.</li>
+</ol>
+<h3 id="apresentacao-mensal-da-diretoria">Apresentação mensal da Diretoria</h3>
+<p>O botão <strong>Apresentação</strong> fica ao lado de <strong>Exibição</strong>. Escolha o mês de fechamento para consultar dez indicadores, comparar com o mês anterior e ver a tendência de até três meses. A visão <strong>Decisões</strong> reúne até três prioridades com área sugerida e próxima ação. O relatório está disponível em <strong>PDF</strong> e <strong>PowerPoint</strong>. <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/APRESENTACAO_DIRETORIA.md">Método do fechamento executivo</a></p>
+<h2 id="escala-de-trabalho-5x2">Escala de Trabalho 5x2</h2>
+<p>Planejamento semanal e mensal por equipe, com validação da cobertura e prévia das alterações antes de salvar.</p>
+<p>Abra <strong>Simulações 2027 → Escala 5x2</strong>. Em <strong>Ajustar Escala</strong>, monte a escala manualmente ou gere uma proposta automática. Revise folgas, trocas e plantões antes de confirmar.</p>
+<p>Em <strong>Consultar Escala</strong>, confira horários, folgas, feriados e afastamentos e baixe a escala em <strong>PDF</strong> ou <strong>Excel (XLSX)</strong>. <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/output/pdf/manual_escala_5x2.pdf">Manual ilustrado</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/output/pdf/calendario_feriados_2027_2028.pdf">Calendário de feriados 2027–2028</a></p>
+<h2 id="reforma-tributaria-2027">Reforma tributária 2027</h2>
+<p>O simulador utiliza as premissas do cenário congelado em 23/12/2026. A tela aplica a mudança de regime modelada em março de 2027 e mostra a memória de cálculo da operação com ISS, CBS, IBS e créditos parametrizados.</p>
+<p>Em <strong>Como era × como fica</strong>, a mesma operação é comparada em valores e em variação percentual. <strong>Processos e controles</strong> reúne exemplos de tratamento de documentos e créditos de fornecedores. As datas, as alíquotas e as hipóteses de notas, recibos e folha estão descritas no guia. <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/REFORMA_TRIBUTARIA_2027.md">Premissas do simulador tributário</a></p>
+<h2 id="seguranca-privacidade-e-exportacoes">Segurança, privacidade e exportações</h2>
+<ul>
+<li>A demonstração utiliza a planilha fictícia versionada. As exportações de registros em CSV, os relatórios da Diretoria e os arquivos de escala são gerados a partir desses dados.</li>
+<li><strong>Dados e Automações</strong> e <strong>Acessos</strong> exigem perfil Admin. <strong>Integridade da Base</strong> também está disponível para Desenvolvedor. O controle de acesso é verificado no servidor, inclusive na entrada por URL direta.</li>
+<li>Quando configurados, o provedor OIDC autentica a identidade e o PostgreSQL do Supabase guarda os vínculos de acesso. A planilha da demonstração continua como fonte dos painéis.</li>
+<li>Credenciais, arquivos de produção e dados pessoais ficam fora do Git. Integrações corporativas exigem autorização, ambiente separado e ferramentas de IA aprovadas pela organização.</li>
+</ul>
+<p><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/ACESSOS_E_NAVEGACAO.md">Matriz de acessos</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/SEGURANCA_DADOS.md">Regras para dados e privacidade</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/SECURITY.md">Política de segurança</a></p>
+<h2 id="arquitetura-da-solucao">Arquitetura da solução</h2>
+<div class="architecture" role="group" aria-label="Fluxo de dados e indicadores">
+  <ol class="flow">
+    <li><strong>Excel fictício</strong><span>Base versionada de 2027 e 2028</span></li>
+    <li><strong>Leitura e validação</strong><span>Tipos, chaves e integridade da base</span></li>
+    <li><strong>Regras em Python</strong><span>Cálculos e indicadores</span></li>
+    <li><strong>Painéis Streamlit</strong><span>Gráficos, registros e downloads</span></li>
+  </ol>
+  <ul class="architecture-notes">
+    <li>O notebook reproduz os indicadores com a mesma base.</li>
+    <li>As revisões de escala ficam no SQLite local ou na sessão do visitante.</li>
+    <li>OIDC e PostgreSQL gerenciam os acessos quando configurados.</li>
+  </ul>
+</div>
+<p>As validações e os cálculos ficam em <code>src/</code>. As telas em <code>app_pages/</code> carregam os dados e chamam essas regras. A separação permite conferir indicadores no notebook e testar as funções antes de abrir o navegador. <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/ARQUITETURA_DECISOES.md">Decisões de arquitetura</a></p>
+<h2 id="stack-tecnologica">Stack tecnológica</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="stack-tecnologica">
+<table>
+<thead>
+<tr>
+<th scope="col">Uso</th>
+<th scope="col">Tecnologia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linguagem e interface</td>
+<td>Python 3.11 ou 3.12, Streamlit 1.66.1</td>
+</tr>
+<tr>
+<td>Dados e gráficos</td>
+<td>Pandas, openpyxl, Altair</td>
+</tr>
+<tr>
+<td>Escalas</td>
+<td>SciPy para geração automática e SQLite para revisões locais</td>
+</tr>
+<tr>
+<td>Relatórios</td>
+<td>ReportLab para PDF e python-pptx para PowerPoint</td>
+</tr>
+<tr>
+<td>Acessos</td>
+<td>OIDC e PostgreSQL no Supabase com psycopg, quando configurado</td>
+</tr>
+<tr>
+<td>Desenvolvimento e testes</td>
+<td>JupyterLab, pytest, Streamlit AppTest e GitHub Actions</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>As versões das bibliotecas estão nas dependências do aplicativo e do ambiente de desenvolvimento. <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/requirements.txt">requirements.txt</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/requirements-dev.txt">requirements-dev.txt</a></p>
+<h2 id="estrutura-do-repositorio">Estrutura do repositório</h2>
+<pre><code class="language-text">Engenharia_Streamlit/
+├── streamlit_app.py                       # entrada e navegação
+├── app_pages/                             # telas do Streamlit
+├── src/                                   # leitura, regras, métricas e exportações
+├── assets/                                # banner e estilos responsivos
+├── outputs/projeto_engenharia_v1/          # Excel demonstrativo
+├── output/pdf/                            # manual e calendário da Escala 5x2
+├── scripts/                               # geração auditável da planilha
+├── supabase/migrations/                    # esquema de permissões
+├── tests/                                 # testes de regras e interface
+├── docs/                                  # guias técnicos e roteiros
+├── .streamlit/config.toml                 # tema e configuração do Streamlit
+└── Projeto_Engenharia.ipynb                # exploração dos dados e indicadores
+</code></pre>
+<h2 id="dados-de-demonstracao">Dados de demonstração</h2>
+<p>A base de <strong>01/01/2027 a 31/12/2028</strong> contém <strong>95 abas</strong>. São 93 tabelas de dados, uma aba de parâmetros e uma de auditoria. Os nomes de pessoas, empresas, projetos e unidades são sintéticos.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="dados-de-demonstracao">
+<table>
+<thead>
+<tr>
+<th scope="col">Área</th>
+<th scope="col">Exemplos na base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operações e contratos</td>
+<td>960 ordens de serviço, 18 contratos e 24 fornecedores</td>
+</tr>
+<tr>
+<td>Pessoas e capacidade</td>
+<td>8 equipes gerais com 40 pessoas e 2 canteiros com 16 membros</td>
+</tr>
+<tr>
+<td>Manutenção e instalação</td>
+<td>36 ativos industriais, 480 eventos de manutenção e 24 instalações</td>
+</tr>
+<tr>
+<td>Comercial e estoque</td>
+<td>288 oportunidades, 4 depósitos, 24 itens e 576 vendas</td>
+</tr>
+<tr>
+<td>Locação, TI e financeiro</td>
+<td>12 equipamentos de locação, 1.512 chamados de TI e 1.491 títulos fictícios</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/outputs/projeto_engenharia_v1/base_dados_engenharia_24_meses.xlsx">Base demonstrativa em Excel</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/DICIONARIO_DADOS.md">Dicionário de dados</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/GERACAO_BASE.md">Geração da base</a></p>
+<h2 id="como-executar-no-windows">Como executar no Windows</h2>
+<h3 id="pelo-iniciador-do-projeto">Pelo iniciador do projeto</h3>
+<ol>
+<li>Abra a pasta do repositório. Se precisar baixá-lo, use <strong>File → Clone repository</strong> no GitHub Desktop com o endereço do <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit">repositório Engenharia_Streamlit</a>.</li>
+<li>Na primeira execução, use <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/INSTALAR_AMBIENTE.bat">INSTALAR_AMBIENTE.bat</a> para preparar a pasta <code>.venv</code>.</li>
+<li>Execute <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/ABRIR_APLICATIVO.bat">ABRIR_APLICATIVO.bat</a> e mantenha a janela do terminal aberta enquanto usar o painel.</li>
+</ol>
+<h3 id="pelo-terminal">Pelo terminal</h3>
+<p>Na pasta raiz, execute os comandos no PowerShell. A validação local foi feita com Python 3.12. A integração contínua também verifica Python 3.11.</p>
+<pre><code class="language-powershell">py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
+</code></pre>
+<p>Para explorar a base e reproduzir os indicadores, abra <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/Projeto_Engenharia.ipynb">Projeto_Engenharia.ipynb</a> com <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/ABRIR_NOTEBOOK.cmd">ABRIR_NOTEBOOK.cmd</a>.</p>
+<p>Em telas estreitas, abra o menu lateral pelo botão no topo. Os filtros quebram em novas linhas e as tabelas deslizam internamente. No calendário individual, a coluna de colaboradores permanece visível. Para abrir o painel em outro aparelho, use o endereço da implantação no Streamlit.</p>
+<h2 id="testes-e-qualidade">Testes e qualidade</h2>
+<p>Testes automatizados verificam os cálculos, a integridade da base fictícia e o funcionamento das telas.</p>
+<h2 id="publicacao-no-github-e-no-streamlit">Publicação no GitHub e no Streamlit</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="publicacao-no-github-e-no-streamlit">
+<table>
+<thead>
+<tr>
+<th scope="col">Configuração da demonstração</th>
+<th scope="col">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositório</td>
+<td><code>aloisiojrblack-star/Engenharia_Streamlit</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><code>main</code></td>
+</tr>
+<tr>
+<td>Arquivo de entrada</td>
+<td><code>streamlit_app.py</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>3.12</code></td>
+</tr>
+<tr>
+<td>Fonte de dados</td>
+<td>Excel fictício versionado</td>
+</tr>
+<tr>
+<td>Secrets</td>
+<td>Campo vazio para o modo visitante da demonstração</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>O roteiro parte da validação local, passa pelo commit e pelo <strong>Push origin</strong> no GitHub Desktop e termina na conferência da implantação no Streamlit. Após publicar, verifique menus, filtros e downloads em computador e celular. <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/GITHUB_PUBLICACAO.md">Guia de publicação passo a passo</a></p>
+<p>A versão HTML do portfólio está em <code>docs/index.html</code>. <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/GITHUB_PUBLICACAO.md#10-publicar-a-vers%C3%A3o-html-no-github-pages">Configuração do GitHub Pages</a></p>
+<h2 id="limitacoes-e-proximos-passos">Limitações e próximos passos</h2>
+<ul>
+<li>O aplicativo cobre análise e simulação. Emissão fiscal, folha, controle de ponto e gestão transacional exigem sistemas próprios.</li>
+<li>Os indicadores descrevem a operação sintética. Para uso profissional, valide as métricas, os contratos de dados e as premissas fiscais e trabalhistas da empresa.</li>
+<li>A homologação de um ambiente operacional com Supabase é uma etapa futura. Ela inclui migrações, controle de acesso, importação reconciliada e teste de restauração. <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/GITHUB_PUBLICACAO.md#9-etapa-futura-de-banco-de-dados">Preparação do banco</a></li>
+</ul>
+<h2 id="documentacao-complementar">Documentação complementar</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="documentacao-complementar">
+<table>
+<thead>
+<tr>
+<th scope="col">Assunto</th>
+<th scope="col">Onde consultar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escopo e evolução</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/CATALOGO_100_DASHBOARDS.md">Catálogo de dashboards</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/ETAPAS_DESENVOLVIMENTO.md">Etapas de desenvolvimento</a></td>
+</tr>
+<tr>
+<td>Dados e qualidade</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/GERACAO_BASE.md">Geração da base</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/DICIONARIO_DADOS.md">Dicionário de dados</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/VALIDACAO_TESTES.md">Validação</a></td>
+</tr>
+<tr>
+<td>Operação e simulações</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/APRESENTACAO_DIRETORIA.md">Fechamento da Diretoria</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/ESCALA_5X2.md">Escala 5x2</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/REFORMA_TRIBUTARIA_2027.md">Reforma tributária</a></td>
+</tr>
+<tr>
+<td>Governança e publicação</td>
+<td><a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/ACESSOS_E_NAVEGACAO.md">Acessos</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/SEGURANCA_DADOS.md">Segurança</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/docs/GITHUB_PUBLICACAO.md">GitHub e Streamlit</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="autoria-e-contribuicoes">Autoria e contribuições</h2>
+<p><strong>Aloisio Junior</strong> · Portfólio profissional em análise de dados, desenvolvimento Python e automação. <a href="https://github.com/aloisiojrblack-star">Perfil no GitHub</a> · <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit">Repositório Engenharia_Streamlit</a></p>
+<p>Para contribuir, consulte o fluxo de revisão do projeto. A licença de reutilização depende de definição do titular do repositório. <a href="https://github.com/aloisiojrblack-star/Engenharia_Streamlit/blob/main/CONTRIBUTING.md">Guia de contribuição</a></p>
+  </main>
+  <footer class="shell"><a href="#inicio">Voltar ao início</a></footer>
+</body>
+</html>

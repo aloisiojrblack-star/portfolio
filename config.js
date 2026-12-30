@@ -9,7 +9,7 @@ window.PORTFOLIO_CONFIG = {
   cargo: "Dados • BI • Engenharia",
   localizacao: "Brasil",
   email: "",
-  github: "",
+  github: "https://github.com/aloisiojrblack-star",
   linkedin: "https://linkedin.com/in/aloisio-santos-jr",
 
   projetos: {

@@ -505,8 +505,7 @@ svg {
   backdrop-filter: blur(22px);
 }
 
-.dashboard-topbar,
-.preview-toolbar {
+.dashboard-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1045,23 +1044,42 @@ svg {
   font-size: 8px;
 }
 
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 32px;
+}
+
+.project-actions [hidden] {
+  display: none;
+}
+
+.project-status {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 201, 143, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 201, 143, 0.08);
+  color: #ffc98f;
+  font-size: 12px;
+  font-weight: 650;
+}
+
 .project-link {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-top: 32px;
   padding-bottom: 5px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.32);
   color: var(--white);
   font-size: 12px;
   font-weight: 750;
-  transition:
-    gap 180ms ease,
-    border-color 180ms ease;
+  transition: border-color 180ms ease;
 }
 
-.project-link:hover {
-  gap: 18px;
+.project-link:hover,
+.project-link:focus-visible {
   border-color: var(--mint);
 }
 
@@ -1075,19 +1093,6 @@ svg {
   background: #0b242e;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.24);
   overflow: hidden;
-}
-
-.preview-toolbar {
-  height: 45px;
-  padding: 0 16px;
-}
-
-.preview-toolbar i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 0 12px rgba(83, 224, 193, 0.6);
 }
 
 .project-screenshot {
@@ -1114,111 +1119,6 @@ svg {
 .project-screenshot:hover .project-screenshot-label,
 .project-screenshot:focus-visible .project-screenshot-label {
   color: var(--mint);
-}
-
-.engineering-preview {
-  min-height: 335px;
-  background:
-    radial-gradient(circle at 80% 80%, rgba(83, 224, 193, 0.14), transparent 40%),
-    #0b242e;
-  transform: perspective(900px) rotateY(-2deg);
-  transition: transform 400ms var(--ease);
-}
-
-.project-card:hover .engineering-preview {
-  transform: perspective(900px) rotateY(0deg) translateY(-4px);
-}
-
-.pipeline {
-  display: grid;
-  grid-template-columns: 1fr 44px 1.15fr 44px 1fr;
-  align-items: center;
-  padding: 62px 20px 42px;
-}
-
-.pipeline-step {
-  display: grid;
-  min-height: 116px;
-  align-content: center;
-  justify-items: center;
-  padding: 14px 8px;
-  border: 1px solid rgba(83, 224, 193, 0.16);
-  border-radius: 13px;
-  background: rgba(83, 224, 193, 0.045);
-  text-align: center;
-}
-
-.pipeline-step span {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  margin-bottom: 9px;
-  place-items: center;
-  border-radius: 7px;
-  background: rgba(83, 224, 193, 0.12);
-  color: var(--mint);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 7px;
-}
-
-.pipeline-step strong {
-  font-size: 10px;
-}
-
-.pipeline-step small {
-  margin-top: 2px;
-  color: rgba(255, 255, 255, 0.34);
-  font-size: 7px;
-}
-
-.pipeline-line {
-  position: relative;
-  height: 1px;
-  background: rgba(83, 224, 193, 0.22);
-}
-
-.pipeline-line::after {
-  position: absolute;
-  top: -2px;
-  right: -1px;
-  width: 5px;
-  height: 5px;
-  border-top: 1px solid var(--mint);
-  border-right: 1px solid var(--mint);
-  content: "";
-  transform: rotate(45deg);
-}
-
-.pipeline-status {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 24px;
-  padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.025);
-}
-
-.pipeline-status span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: rgba(255, 255, 255, 0.48);
-  font-size: 8px;
-}
-
-.pipeline-status span i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 0 9px rgba(83, 224, 193, 0.6);
-}
-
-.pipeline-status strong {
-  color: var(--mint);
-  font-size: 11px;
 }
 
 .skills {
@@ -1663,37 +1563,6 @@ svg {
 
   .project-copy h3 {
     font-size: 2.55rem;
-  }
-
-  .engineering-preview {
-    min-height: 310px;
-  }
-
-  .pipeline {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 24px 18px 18px;
-  }
-
-  .pipeline-step {
-    min-height: 64px;
-  }
-
-  .pipeline-line {
-    width: 1px;
-    height: 14px;
-    margin-inline: auto;
-  }
-
-  .pipeline-line::after {
-    top: auto;
-    right: -2px;
-    bottom: 0;
-    transform: rotate(135deg);
-  }
-
-  .pipeline-status {
-    margin: 0 18px 18px;
   }
 
   .skills-board article {
